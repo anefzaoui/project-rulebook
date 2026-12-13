@@ -44,6 +44,9 @@ jobs:
       - name: Spelling
         uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
 
+      # Skipped on purpose: a link with an unfilled placeholder (double braces; lychee sees them
+      # URL-encoded, as %7B%7B), and setup/README.project.md, whose links are written for the root it moves to
+      # when setup runs. A project made from the template checks both after setup, in their new place.
       - name: Links inside the repository
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
@@ -52,7 +55,8 @@ jobs:
           args: >-
             --no-progress --offline --include-fragments
             --exclude-path .rulebook-toolbox
-            --exclude '\{\{'
+            --exclude-path 'setup/README\.project\.md'
+            --exclude '\{\{' --exclude '%7B%7B'
             './**/*.md'
 
   outside-links:

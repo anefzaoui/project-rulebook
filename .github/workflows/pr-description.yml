@@ -3,21 +3,28 @@
 # project doesn't allow), and a screenshot when files listed in the config change. The rules are
 # in .github/pr-description.json; the check is AI Rulebook's pr-description-gate.
 #
-# It runs at once on every pull request, forks included, without waiting for a maintainer to
-# approve a fork's runs: an outside contributor sees what to fix as soon as the pull request opens.
+# It runs on `pull_request`, not `pull_request_target`. GitHub blocks `pull_request_target` by
+# default in public repositories (changelog 2026-12-02, "GitHub Actions will block
+# pull_request_target by default in affected public repositories"): every run ends in
+# `startup_failure` before its job starts, unless the owner adds an Actions event policy that
+# allows the event. `pull_request` needs no policy and no setting.
 #
-# Why this is safe on `pull_request_target`, which could have a token that writes:
-#   * Nothing of the pull request is checked out or run. The checkout is the base branch (this
-#     workflow's own commit), never `ref: <the pull request's head>`.
+# What `pull_request` changes, and what stays:
+#   * A fork's first run waits for a maintainer's approval, as GitHub does for every
+#     `pull_request` workflow from a first-time contributor (the other checks wait the same way).
+#   * The checkout is the base commit (`github.event.pull_request.base.sha`), never the pull
+#     request's head or merge commit, so the rules in .github/pr-description.json and the toolbox
+#     checker are the base branch's. The workflow file itself comes from the pull request: a
+#     change under .github/ gets the strict review (REVIEW.md), judged by the base branch's rules.
 #   * The pull request reaches the job as data only: its description and file list come through
 #     GitHub's API and are read with regular expressions. No `${{ github.event.pull_request.* }}`
 #     text is put into a `run:` line.
 #   * No secrets, and a read-only token (`contents: read`, `pull-requests: read`).
-#   * The base branch's config judges: a pull request can't loosen the check that judges it.
+#   * Bots (Dependabot and the like) are skipped by the job's `if`. Skipped counts as passed.
 name: PR description
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize, ready_for_review]
 
 permissions: {}
@@ -37,9 +44,10 @@ jobs:
       contents: read # the base branch's config and the toolbox
       pull-requests: read # the description and the changed files
     steps:
-      # The base branch, never the pull request's head.
+      # The base commit, never the pull request's head or merge commit.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
           sparse-checkout: .github
 
