@@ -1,0 +1,24 @@
+# The form for a problem with the project's website. A "Report a problem with this page" link on
+# each page can open it with the page filled in: issues/new?template=website.yml&page=<the page's address>.
+name: Website problem
+description: A page of the project's website is wrong, broken or hard to read.
+labels: [website]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page's address.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 133 on a phone, Chrome 131 on Windows

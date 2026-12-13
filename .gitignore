@@ -1,0 +1,4 @@
+# Python's caches (the setup script, the AI rules generator and their tests).
+__pycache__/
+# AI Rulebook's toolbox, checked out by the workflows.
+.rulebook-toolbox/

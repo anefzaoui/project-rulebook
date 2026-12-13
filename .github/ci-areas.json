@@ -1,0 +1,14 @@
+{
+  "skip": ["*.md", "docs/*", "changes/*", "LICENSE*", ".github/ISSUE_TEMPLATE/*"],
+  "areas": [
+    {
+      "name": "all",
+      "paths": ["*"],
+      "os": ["ubuntu-latest"],
+      "setup": "echo \"No setup command yet: set it in .github/ci-areas.json\"",
+      "build": "echo \"No build command yet: set it in .github/ci-areas.json\"",
+      "lint": "echo \"No lint command yet: set it in .github/ci-areas.json\"",
+      "test": "echo \"No test command yet: set it in .github/ci-areas.json\""
+    }
+  ]
+}

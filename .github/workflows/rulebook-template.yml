@@ -1,0 +1,39 @@
+# The template's own tests: the setup script and the AI rules generator. The setup script deletes
+# this workflow with the rest of setup/, so a project made from the template never runs it.
+name: Template tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: template tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup script
+        shell: bash
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -I -m unittest discover -s setup/tests -v
+
+      - name: AI rules generator
+        shell: bash
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -I -m unittest discover -s .github/rulebook/tests -v
+          "$py" -I .github/rulebook/ai_rules.py --check

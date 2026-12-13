@@ -1,0 +1,43 @@
+# The crash report form, for a program that shows a crash window. The program can open this form
+# with the fields filled in: each `id` below is a URL parameter
+# (issues/new?template=crash.yml&version=1.2.3&signature=...). Keep the ids and the program's
+# link in step.
+name: Crash report
+description: The program closed unexpectedly or showed its crash window.
+labels: [bug, crash]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sorry it crashed, and thanks for reporting it. Remove anything private from the report first (names, paths with your user name, addresses).
+  - type: input
+    id: version
+    attributes:
+      label: Version
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Windows 11 24H2, macOS 15, Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: signature
+    attributes:
+      label: Crash signature
+      description: The short line the crash window shows, if it shows one.
+  - type: textarea
+    id: doing
+    attributes:
+      label: What you were doing
+      description: The last thing you did before it closed.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: The crash report
+      description: The text the crash window copied, or the crash log.
+      render: text
