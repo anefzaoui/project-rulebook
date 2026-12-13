@@ -35,6 +35,7 @@ jobs:
     runs-on: ${{ vars.RULEBOOK_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 60
     permissions:
+      actions: read # CodeQL reads its own run's details (needed in private repositories)
       contents: read
       security-events: write # upload the results to the Security tab
     strategy:
