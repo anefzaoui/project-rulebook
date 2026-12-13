@@ -58,8 +58,10 @@ What is left to judge:
   - [ ] Judged by the default branch's copy of these rules, never the pull request's.
   - [ ] Actions are pinned by full commit SHA, with the version in a comment.
   - [ ] Each job has the least permissions it needs; the workflow's default is `{}` or read-only.
-  - [ ] `pull_request_target` checks out only the base branch and reads the pull request as data
-        (through the API); nothing of the pull request runs with its token.
+  - [ ] A workflow on `pull_request` or `pull_request_target` checks out only the base commit and
+        reads the pull request as data (through the API); nothing of the pull request runs with
+        its token. GitHub blocks `pull_request_target` by default in public repositories (since
+        2026-12-02): use it only with an Actions event policy that allows it.
   - [ ] No `${{ github.event.* }}` text that a person can write (titles, bodies, branch names) is
         put into a `run:` line; it goes through `env:`.
   - [ ] A move of AI Rulebook's pin (`.github/actions/rulebook-toolbox`) comes with a read of what

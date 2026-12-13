@@ -42,7 +42,7 @@ The workflows, all with actions pinned by commit and the least permissions each 
 
 | Workflow | Runs on | Checks or does |
 |---|---|---|
-| [PR description](.github/workflows/pr-description.yml) | every pull request, forks at once (`pull_request_target`, base branch's config, the pull request read as data) | `Verified:` and `Not verified:` lines; issues named with `Refs #N` only; a screenshot when listed paths change |
+| [PR description](.github/workflows/pr-description.yml) | every pull request (`pull_request`; the base commit's config, the pull request read as data; a fork's first run waits for approval) | `Verified:` and `Not verified:` lines; issues named with `Refs #N` only; a screenshot when listed paths change |
 | [PR files](.github/workflows/pr-files.yml) | every pull request | merge-conflict markers, secrets, paths into user folders, invisible characters, changelog fragments, AI files in step |
 | [CI](.github/workflows/ci.yml) | pull requests, the default branch, nightly | your commands from [.github/ci-areas.json](.github/ci-areas.json), only for the areas a change touches; one required check, `ci-ok` |
 | [Docs](.github/workflows/docs.yml) | Markdown changes; weekly | spelling; links between files; outside links as a weekly report |
